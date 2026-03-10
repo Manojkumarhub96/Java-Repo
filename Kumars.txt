@@ -1,0 +1,22 @@
+ Kumars 
+on push
+
+Tag Name : Kumars
+
+Jobs:
+ build:
+  Runs on : Ubuntu latest version
+
+Steps: 
+  uses:actions/heckout@v2
+  name: setup JDK
+  Uses: actions/setup-Java@v3
+  name: checkout java latest
+  with: 
+       Maven clean install
+       install with all dependencies.
+   name: Grant execute permissions for gradlew
+   run: chmod +x gradlew
+
+   name: Build with gradle
+   run: ./gradlew build
